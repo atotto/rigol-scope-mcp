@@ -97,7 +97,7 @@ func registerTools(s *mcpserver.MCPServer, sc *scope.Scope, cfg Config) {
 	s.AddTool(
 		mcp.NewTool("measure",
 			mcp.WithDescription("Query a single-source built-in measurement on a channel. "+
-				"A return value of 9.9E37 is the scope's invalid/overflow sentinel."+doNotCallConcurrently),
+				"Invalid or unavailable readings are returned as an explicit 'invalid (...)' value."+doNotCallConcurrently),
 			mcp.WithString("channel",
 				mcp.Required(),
 				mcp.Enum("CHAN1", "CHAN2", "CHAN3", "CHAN4"),
@@ -113,7 +113,8 @@ func registerTools(s *mcpserver.MCPServer, sc *scope.Scope, cfg Config) {
 	// --- measure_between ---
 	s.AddTool(
 		mcp.NewTool("measure_between",
-			mcp.WithDescription("Query a two-source delay or phase measurement between two channels."+doNotCallConcurrently),
+			mcp.WithDescription("Query a two-source delay or phase measurement between two channels. "+
+				"Invalid or unavailable readings are returned as an explicit 'invalid (...)' value."+doNotCallConcurrently),
 			mcp.WithString("source1",
 				mcp.Required(),
 				mcp.Enum("CHAN1", "CHAN2", "CHAN3", "CHAN4"),
@@ -153,7 +154,8 @@ func registerTools(s *mcpserver.MCPServer, sc *scope.Scope, cfg Config) {
 	// --- set_cursors ---
 	s.AddTool(
 		mcp.NewTool("set_cursors",
-			mcp.WithDescription("Set cursor mode and/or X positions."+doNotCallConcurrently),
+			mcp.WithDescription("Set cursor mode and/or X positions. Invalid or unavailable readouts are returned "+
+				"as an explicit 'invalid (...)' value."+doNotCallConcurrently),
 			mcp.WithString("mode",
 				mcp.Enum("OFF", "MANUAL", "TRACK"),
 				mcp.Description("Cursor mode"),
@@ -167,7 +169,8 @@ func registerTools(s *mcpserver.MCPServer, sc *scope.Scope, cfg Config) {
 	// --- get_cursor_values ---
 	s.AddTool(
 		mcp.NewTool("get_cursor_values",
-			mcp.WithDescription("Read current cursor mode and all cursor readouts."+doNotCallConcurrently),
+			mcp.WithDescription("Read current cursor mode and all cursor readouts. Invalid or unavailable readouts "+
+				"are returned as an explicit 'invalid (...)' value."+doNotCallConcurrently),
 		),
 		getCursorValuesHandler(sc),
 	)
@@ -283,10 +286,11 @@ func registerTools(s *mcpserver.MCPServer, sc *scope.Scope, cfg Config) {
 	s.AddTool(
 		mcp.NewTool("measure_statistics",
 			mcp.WithDescription("Enable the statistics function for a measurement item and return its "+
-				"current/maximum/minimum/average/deviation. A value of 9.9E37 is the scope's invalid sentinel. "+
+				"current/maximum/minimum/average/deviation. Invalid or unavailable values are returned as "+
+				"an explicit 'invalid (...)' value. "+
 				"current is available immediately; max/min/average/deviation accumulate over acquisitions, so "+
-				"with the scope running, call this repeatedly (or after a dwell) to let them populate — they read "+
-				"9.9E37 until the item has gathered samples. Use source2 only for two-source delay/phase items."+doNotCallConcurrently),
+				"with the scope running, call this repeatedly (or after a dwell) to let them populate. Use source2 "+
+				"only for two-source delay/phase items."+doNotCallConcurrently),
 			mcp.WithString("item",
 				mcp.Required(),
 				mcp.Description("Measurement item (e.g. VPP, FREQUENCY, RDELAY)"),

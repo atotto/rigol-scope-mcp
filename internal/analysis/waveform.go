@@ -308,8 +308,7 @@ func DescribeWaveform(data WaveformData) string {
 	// Insufficient cycles.
 	if len(crossings) < 4 {
 		warnings = append(warnings,
-			"Fewer than 2 complete cycles captured — FREQUENCY measurement may return "+
-				"9.9E37 (scope's invalid sentinel). Widen timebase scale.")
+			"Fewer than 2 complete cycles captured — FREQUENCY measurement may be unavailable. Widen timebase scale.")
 	}
 
 	// Edge alignment.

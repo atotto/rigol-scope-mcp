@@ -101,7 +101,7 @@ func (s *Scope) GetCursorValues() (map[string]string, error) {
 			if err != nil {
 				return err
 			}
-			res[q.key] = v
+			res[q.key] = normalizeMeasurementValue(v)
 		}
 		if m == "TRACK" || m == "TRAC" {
 			for _, q := range []struct{ key, cmd string }{
@@ -113,7 +113,7 @@ func (s *Scope) GetCursorValues() (map[string]string, error) {
 				if err != nil {
 					return err
 				}
-				res[q.key] = v
+				res[q.key] = normalizeMeasurementValue(v)
 			}
 		}
 		result = res

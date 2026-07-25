@@ -543,7 +543,7 @@ func (s *Scope) Measure(channel, item string) (string, error) {
 		if err != nil {
 			return err
 		}
-		value = resp
+		value = normalizeMeasurementValue(resp)
 		return nil
 	}))
 	return value, err
@@ -566,7 +566,7 @@ func (s *Scope) MeasureBetween(source1, source2, item string) (string, error) {
 		if err != nil {
 			return err
 		}
-		value = resp
+		value = normalizeMeasurementValue(resp)
 		return nil
 	}))
 	return value, err

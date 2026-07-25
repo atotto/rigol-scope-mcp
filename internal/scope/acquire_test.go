@@ -135,6 +135,28 @@ func TestMeasureStatisticsReadsAllTypes(t *testing.T) {
 	}
 }
 
+func TestMeasureStatisticsMarksOnlyInvalidValues(t *testing.T) {
+	c := newScriptedConn("1.0\n9.9E37\n0.9\n+9.900000e+37\n0.08\n")
+	s := scopeWithDS1000Z(c)
+
+	values, err := s.MeasureStatistics("VPP", []string{"CHAN1"}, false)
+	if err != nil {
+		t.Fatalf("MeasureStatistics: %v", err)
+	}
+	for _, key := range []string{"maximum", "average"} {
+		if !strings.HasPrefix(values[key], "invalid (scope returned ") {
+			t.Errorf("%s = %q, want explicit invalid value", key, values[key])
+		}
+	}
+	for key, want := range map[string]string{
+		"current": "1.0", "minimum": "0.9", "deviation": "0.08",
+	} {
+		if got := values[key]; got != want {
+			t.Errorf("%s = %q, want %q", key, got, want)
+		}
+	}
+}
+
 func TestMeasureStatisticsRejectsWrongSourceCount(t *testing.T) {
 	c := newScriptedConn("")
 	s := scopeWithDS1000Z(c)

@@ -74,7 +74,7 @@ func (s *Scope) MeasureStatistics(item string, sources []string, reset bool) (ma
 			if err != nil {
 				return err
 			}
-			result[st.key] = strings.TrimSpace(resp)
+			result[st.key] = normalizeMeasurementValue(resp)
 		}
 		return nil
 	}))
