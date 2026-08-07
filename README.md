@@ -49,7 +49,17 @@ RIGOL TECHNOLOGIES,DS1054Z,DS1ZA123456789,00.04.04.SP4
 
 ### 2. Install rigol-scope-mcp
 
-Install with Go 1.26.4 or newer:
+Download the archive for your operating system and CPU architecture from the
+[latest GitHub release](https://github.com/atotto/rigol-scope-mcp/releases/latest).
+Release archives are named `rigol-scope-mcp_<version>_<os>_<arch>`. Linux and
+macOS releases use `.tar.gz`; Windows releases use `.zip` and contain
+`rigol-scope-mcp.exe`.
+
+Each release includes `checksums.txt` so you can verify the downloaded archive's
+SHA-256 checksum before extracting it. Extract the archive and move the binary to
+a directory on your `PATH`, or use its full path in your MCP client configuration.
+
+Alternatively, install with Go 1.26.4 or newer:
 
 ```bash
 go install github.com/atotto/rigol-scope-mcp@latest
