@@ -1,4 +1,5 @@
 /rigol-scope-mcp
 /dist/
+/.release/
 references/
 screenshots/*

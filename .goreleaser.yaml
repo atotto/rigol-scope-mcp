@@ -36,6 +36,9 @@ archives:
 
 checksum:
   name_template: checksums.txt
+  extra_files:
+    - glob: ./.release/deb/*.deb
 
 release:
-  prerelease: auto
+  extra_files:
+    - glob: ./.release/deb/*.deb

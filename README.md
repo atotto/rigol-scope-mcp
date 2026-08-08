@@ -59,6 +59,16 @@ Each release includes `checksums.txt` so you can verify the downloaded archive's
 SHA-256 checksum before extracting it. Extract the archive and move the binary to
 a directory on your `PATH`, or use its full path in your MCP client configuration.
 
+Debian and Ubuntu users can instead download the `amd64` or `arm64` `.deb`
+package and install it with:
+
+```bash
+sudo apt install ./rigol-scope-mcp_<version>_<arch>.deb
+```
+
+The package installs the binary as `/usr/local/bin/rigol-scope-mcp`. Remove it
+with `sudo apt remove rigol-scope-mcp`.
+
 Alternatively, install with Go 1.26.4 or newer:
 
 ```bash

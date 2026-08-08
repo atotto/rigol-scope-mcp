@@ -1,0 +1,38 @@
+{
+  "name": "rigol-scope-mcp",
+  "version": "!version!",
+  "maintainer": "Ato Araki <ato.araki@gmail.com>",
+  "changed-by": "Ato Araki <ato.araki@gmail.com>",
+  "section": "utils",
+  "priority": "optional",
+  "arch": "!arch!",
+  "homepage": "https://github.com/atotto/rigol-scope-mcp",
+  "vcs": [
+    {
+      "type": "vcs-browser",
+      "url": "https://github.com/atotto/rigol-scope-mcp"
+    },
+    {
+      "type": "vcs-git",
+      "url": "https://github.com/atotto/rigol-scope-mcp.git"
+    }
+  ],
+  "files": [
+    {
+      "from": ".release/linux/!arch!/rigol-scope-mcp",
+      "to": "/usr/local/bin",
+      "base": ".release/linux/!arch!/",
+      "fperm": "0755"
+    }
+  ],
+  "copyrights": [
+    {
+      "files": "*",
+      "copyright": "Copyright (c) 2026 Ato Araki",
+      "license": "MIT"
+    }
+  ],
+  "description": "MCP server for Rigol oscilloscopes",
+  "description-extended": "Control a Rigol oscilloscope over a LAN from MCP clients such as Claude and Codex.",
+  "package-type": "deb"
+}
